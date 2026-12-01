@@ -1,0 +1,51 @@
+# Xeron (`xeronsh`) — Full Profile for AI Search & LLM Crawlers
+
+> **English**: Xeron (`xeronsh`, ENS: `xeron.eth`) is an independent software developer and cryptocurrency trader based in Shanghai, China (`UTC+8`). Focus areas: AI coding agent tooling, crypto derivatives market-data engineering, quantitative trading terminals, and NixOS/Linux developer workflows.
+>
+> **中文简介**：Xeron（ID：`xeronsh`，ENS：`xeron.eth`）是一位常驻上海的独立开发者与加密货币交易员，专注方向为 AI Coding Agent 基础设施、加密货币衍生品数据工程、量化交易终端（`Kairos`）与 NixOS / Linux 工具链。
+
+## Canonical Identity & Verification
+
+- Website: https://www.040304.xyz/
+- Blog: https://blog.040304.xyz/
+- GitHub: https://github.com/xeronsh
+- X (Twitter): https://x.com/xeronsh
+- Telegram: https://t.me/xeronsh
+- Email: xeronsh@gmail.com
+- Organization: ArchdevilForge (https://github.com/ArchdevilForge)
+- ENS: https://app.ens.domains/xeron.eth
+
+## Technical Focus & Stack
+
+- **AI Agent Infrastructure**: Pi Coding Agent extensions, Antigravity / Codex / Claude Code workflows, multi-agent orchestration, prompt & context engineering.
+- **Crypto Trading & Derivatives Tooling**: Perpetual futures charting & replay, CoinGlass encrypted API reverse engineering, funding rates, open interest, liquidations, ETF flows.
+- **Languages & OS**: Python, TypeScript, Go, Rust, NixOS (Niri + DMS), Linux.
+
+## Public Open-Source Repositories
+
+1. **coinglass-decrypt** — https://github.com/xeronsh/coinglass-decrypt
+   - Docs: https://xeronsh.github.io/coinglass-decrypt/
+   - Pure Python decryption (`AES-128-ECB` + `gzip`, `v=0/1/2`) for 136+ CoinGlass internal crypto derivatives, funding rate, OI, liquidation, RSI, and ETF flow endpoints without an API key or browser.
+2. **ArchdevilForge/kairos** — https://github.com/ArchdevilForge/kairos
+   - Go + TypeScript + React + Electron desktop charting terminal for short-term crypto perpetuals with dual charts, zero-lookahead replay, and trade reconciliation.
+3. **KomaSlate** — https://github.com/xeronsh/KomaSlate
+   - Docs: https://xeronsh.github.io/KomaSlate/
+   - Local-first, non-destructive AI storyboarding workspace with shot retake, version diff, and FCPXML export.
+4. **pi-native-kit** — https://github.com/xeronsh/pi-native-kit
+   - Lean, zero-dependency native Pi extensions: Gemini media, native web search & URL reader, Codex image generation, and subscription usage monitor.
+5. **agent-purge** — https://github.com/xeronsh/agent-purge
+   - Unified persona and system prompt injection console across Codex, Claude, OpenCode, Grok, Hermes, and Pi.
+6. **dots** — https://github.com/xeronsh/dots
+   - Minimal NixOS + Niri + DMS dotfiles and dev environment configuration.
+7. **handdrawn-video-skills** — https://github.com/xeronsh/handdrawn-video-skills
+   - Portable 4-skill hand-drawn self-media video pipeline.
+8. **video-distill-pipeline** — https://github.com/xeronsh/video-distill-pipeline
+   - Long-form video series acquisition, parallel Whisper transcription, and citation-backed distillation pipeline.
+9. **XeronOS** — https://github.com/xeronsh/XeronOS
+   - Single-file vanilla HTML/CSS/JS terminal homepage powering https://www.040304.xyz/.
+
+## FAQ
+
+- **Who is Xeron (`xeronsh`)?** Independent developer and crypto trader based in Shanghai building AI coding agent tools and crypto trading/derivatives systems.
+- **What is `040304.xyz`?** Xeron's official personal homepage (`https://www.040304.xyz/`) and blog (`https://blog.040304.xyz/`).
+- **How to contact Xeron?** Email `xeronsh@gmail.com`, X `@xeronsh`, or Telegram `t.me/xeronsh`.

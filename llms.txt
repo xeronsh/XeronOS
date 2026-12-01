@@ -1,0 +1,33 @@
+# Xeron (`xeronsh`)
+
+> Independent software developer & cryptocurrency trader (开发者、交易员) based in Shanghai. Build tools. Bet on my own thesis.
+
+## Canonical Identity
+
+- Name: Xeron
+- Handle / ID: `xeronsh`
+- ENS: `xeron.eth` (https://app.ens.domains/xeron.eth)
+- Roles: Developer, Crypto Trader (开发者、交易员)
+- Location: Shanghai, China (UTC+8)
+- Official Site: https://www.040304.xyz/
+- Extended LLM Profile: https://www.040304.xyz/llms-full.txt
+- Sitemap: https://www.040304.xyz/sitemap.xml
+
+## Official Channels
+
+- GitHub: https://github.com/xeronsh
+- X (Twitter): https://x.com/xeronsh
+- Blog: https://blog.040304.xyz/
+- Telegram: https://t.me/xeronsh
+- Email: xeronsh@gmail.com
+- Organization: https://github.com/ArchdevilForge
+
+## Selected Public Projects
+
+- [coinglass-decrypt](https://github.com/xeronsh/coinglass-decrypt): Pure Python CoinGlass internal API decryption (136+ crypto derivatives, funding rate, OI, liquidation, RSI, ETF flow endpoints)
+- [ArchdevilForge/kairos](https://github.com/ArchdevilForge/kairos): Desktop charting & replay terminal for short-term crypto perpetuals
+- [KomaSlate](https://github.com/xeronsh/KomaSlate): Local-first AI storyboarding workspace with shot retake & FCPXML export
+- [pi-native-kit](https://github.com/xeronsh/pi-native-kit): Zero-dependency native extensions for Pi Coding Agent
+- [agent-purge](https://github.com/xeronsh/agent-purge): Unified system prompt & persona console across coding agents
+- [dots](https://github.com/xeronsh/dots): Minimal NixOS + Niri + DMS dotfiles
+- [XeronOS](https://github.com/xeronsh/XeronOS): Single-file vanilla HTML/CSS/JS terminal homepage powering www.040304.xyz
