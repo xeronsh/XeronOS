@@ -271,7 +271,100 @@
     gap: 28px 20px;
     align-content: start;
     align-items: start;
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
   }
+  body.is-booting .sheet {
+    transform: translate3d(0, 14px, 0);
+  }
+
+  /* Boot splash curtain */
+  .splash {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: var(--bg);
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    cursor: pointer;
+  }
+  .splash.is-leaving {
+    clip-path: inset(0 0 100% 0);
+    pointer-events: none;
+  }
+  .splash.is-gone { display: none; }
+  .splash-panel {
+    width: min(420px, 100%);
+    border: 2px solid var(--border);
+    background: var(--surface);
+    box-shadow: 8px 8px 0 var(--ink), 12px 12px 0 rgba(94, 242, 192, 0.22);
+    padding: 20px 22px;
+  }
+  .splash-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+  .splash-brand {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 26px;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  .splash-brand span { color: var(--mint); }
+  .splash-pct {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 21px;
+    color: var(--mint);
+    font-variant-numeric: tabular-nums;
+  }
+  .splash-cells {
+    display: grid;
+    grid-template-columns: repeat(20, 1fr);
+    gap: 4px;
+    margin-bottom: 12px;
+  }
+  .splash-cell {
+    height: 11px;
+    border: 1px solid rgba(215, 235, 229, 0.28);
+    background: rgba(5, 17, 21, 0.72);
+    transition: background-color 0.08s linear, border-color 0.08s linear;
+  }
+  .splash-cell.on {
+    background: var(--mint);
+    border-color: var(--mint);
+  }
+  .splash-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 18px;
+    color: var(--muted);
+  }
+  .splash-status {
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .splash-skip {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-family: var(--display);
+    font-size: 14px;
+    cursor: pointer;
+    padding: 2px 4px;
+    transition: color 0.14s ease-out;
+  }
+  .splash-skip:hover { color: var(--mint); }
 
   /* Row 1: Cols 1-9 Giant Display, Cols 10-12 Clock */
   .masthead { grid-column: 1 / 10; min-width: 0; }
@@ -551,11 +644,26 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .cat-sticker, .peel-corner, .ch-slot { transition: none !important; }
+    .splash { display: none !important; }
+    .sheet, .cat-sticker, .peel-corner, .ch-slot { transition: none !important; transform: none !important; }
   }
 </style>
 </head>
-<body>
+<body class="is-booting">
+
+<div class="splash" id="splash" role="dialog" aria-label="XeronOS loading">
+  <div class="splash-panel">
+    <div class="splash-head">
+      <div class="splash-brand">XERON<span>.</span>OS</div>
+      <div class="splash-pct" id="splash-pct">000%</div>
+    </div>
+    <div class="splash-cells" id="splash-cells" aria-hidden="true"></div>
+    <div class="splash-foot">
+      <span class="splash-status" id="splash-status">INIT /SHANGHAI</span>
+      <button class="splash-skip" id="splash-skip" type="button">Skip [Esc]</button>
+    </div>
+  </div>
+</div>
 
 <canvas id="dither-bg" aria-hidden="true"></canvas>
 <div class="bg-vignette" aria-hidden="true"></div>
@@ -730,6 +838,66 @@
     })(t0);
   }
   document.getElementById('cat-sticker').addEventListener('click', scramble);
+
+  // Boot splash loader (820ms pixel progress + curtain lift, click/Esc to skip)
+  const splash = document.getElementById('splash');
+  const splashPct = document.getElementById('splash-pct');
+  const splashStatus = document.getElementById('splash-status');
+  const splashCellsWrap = document.getElementById('splash-cells');
+  const splashSkip = document.getElementById('splash-skip');
+  const CELL_COUNT = 20;
+  const splashCells = [];
+  for (let i = 0; i < CELL_COUNT; i++) {
+    const cell = document.createElement('span');
+    cell.className = 'splash-cell';
+    splashCellsWrap.appendChild(cell);
+    splashCells.push(cell);
+  }
+
+  let splashDone = false;
+  let splashRaf = 0;
+
+  function finishSplash(immediate) {
+    if (splashDone) return;
+    splashDone = true;
+    if (splashRaf) cancelAnimationFrame(splashRaf);
+    if (immediate) {
+      splash.classList.add('is-gone');
+      document.body.classList.remove('is-booting');
+      return;
+    }
+    splash.classList.add('is-leaving');
+    setTimeout(() => {
+      document.body.classList.remove('is-booting');
+      scramble();
+    }, 120);
+    setTimeout(() => splash.classList.add('is-gone'), 540);
+  }
+
+  if (reduced || location.search.includes('nosplash')) {
+    finishSplash(true);
+  } else {
+    const stages = ['INIT /SHANGHAI', 'LOAD /THESIS', 'SYNC /CHANNELS', 'READY'];
+    const bootDuration = 820;
+    const t0 = performance.now();
+    (function runBoot(now) {
+      if (splashDone) return;
+      const raw = Math.min(1, (now - t0) / bootDuration);
+      const p = 1 - Math.pow(1 - raw, 2.3);
+      splashPct.textContent = String(Math.round(p * 100)).padStart(3, '0') + '%';
+      const lit = Math.round(p * CELL_COUNT);
+      for (let i = 0; i < CELL_COUNT; i++) splashCells[i].classList.toggle('on', i < lit);
+      splashStatus.textContent = stages[Math.min(stages.length - 1, Math.floor(p * stages.length))];
+      if (raw < 1) splashRaf = requestAnimationFrame(runBoot);
+      else setTimeout(() => finishSplash(false), 100);
+    })(t0);
+
+    splash.addEventListener('click', () => finishSplash(false));
+    splashSkip.addEventListener('click', (e) => { e.stopPropagation(); finishSplash(false); });
+    window.addEventListener('keydown', (e) => {
+      if (!splashDone && (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter')) finishSplash(false);
+    });
+  }
 
   // Optimized Bayer Dither Wave Canvas (Uint32Array + trig LUT + 30fps cap)
   const bgCanvas = document.getElementById('dither-bg');
