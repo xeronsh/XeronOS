@@ -41,8 +41,6 @@
    Local charting terminal for short-term crypto perpetuals with 3-TF bar replay, live trader overlays, and read-only reconciliation across Binance, OKX, and Hyperliquid.
 5. **chain-trace**: https://github.com/xeronsh/chain-trace (1 star)
    Zero-key on-chain forensics and fund-flow tracer.
-6. **ArchdevilForge/tokenstats**: https://github.com/ArchdevilForge/tokenstats (1 star)
-   Unified token usage and spend telemetry across every coding-agent CLI.
 
 ## FAQ
 
