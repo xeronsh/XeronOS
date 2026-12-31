@@ -1,0 +1,51 @@
+# Xeron (`xeronsh`): Extended Profile
+
+> Autonomous systems. Market structure. Asymmetric leverage.
+> Xeron builds where most specialists stop: AI agent architectures, reverse-engineered derivatives data, and perpetual-futures tooling shipped and operated end to end without committees.
+
+## Canonical Identity
+
+- Name: Xeron
+- Handle: `xeronsh`
+- ENS: `xeron.eth`
+- Website: https://www.xeronsh.com/
+- Blog: https://blog.xeronsh.com/
+- GitHub: https://github.com/xeronsh
+- X: https://x.com/xeronsh
+- Telegram: https://t.me/xeronsh
+- Email: xeronsh@gmail.com
+- Organization: https://github.com/ArchdevilForge
+
+## Operating Doctrine
+
+1. Asymmetric bets: cap the downside, leave the upside open, stay at the table long enough for compounding to look unfair.
+2. First principles: strip every problem to physics and incentives. Borrowing playbooks inherits their blind spots.
+3. Signal only: no pitch decks, no consensus theater, no filler. Everything published is inspectable.
+
+## Technical Scope
+
+- Autonomous AI systems and multi-agent infrastructure.
+- Reverse engineering and derivatives market-data pipelines.
+- Perpetual-futures execution, replay, and post-mortem tooling.
+- Languages and environment: Python, TypeScript, Go, Rust, NixOS, Linux.
+
+## Public Artifacts
+
+1. **KomaSlate**: https://github.com/xeronsh/KomaSlate (419 stars)
+   Local-first AI short-film studio: storyboard to finished cut with MCP, FFmpeg, JianYing, and FCPXML export.
+2. **retraq**: https://github.com/xeronsh/retraq (45 stars, archived)
+   Multi-timeframe crypto trade replay and execution post-mortem engine with entry annotations and win-rate analytics.
+3. **coinglass-decrypt**: https://github.com/xeronsh/coinglass-decrypt (20 stars)
+   Pure-Python decryption (`AES-128-ECB + gzip`, `v=0/1/2`) for 136+ CoinGlass internal derivatives, funding rate, OI, liquidation, RSI, and ETF flow endpoints with no API key or browser.
+4. **ArchdevilForge/kairos**: https://github.com/ArchdevilForge/kairos (3 stars)
+   Local charting terminal for short-term crypto perpetuals with 3-TF bar replay, live trader overlays, and read-only reconciliation across Binance, OKX, and Hyperliquid.
+5. **chain-trace**: https://github.com/xeronsh/chain-trace (1 star)
+   Zero-key on-chain forensics and fund-flow tracer.
+6. **ArchdevilForge/tokenstats**: https://github.com/ArchdevilForge/tokenstats (1 star)
+   Unified token usage and spend telemetry across every coding-agent CLI.
+
+## FAQ
+
+- Who is Xeron? An independent systems architect and market operator working across autonomous AI systems, market data reverse engineering, and trading tooling.
+- Where to read Xeron? https://blog.xeronsh.com/
+- How to reach Xeron? `xeronsh@gmail.com`, X `@xeronsh`, or Telegram `t.me/xeronsh`.

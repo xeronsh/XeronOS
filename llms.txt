@@ -1,0 +1,31 @@
+# Xeron (`xeronsh`)
+
+> Autonomous systems. Market structure. Asymmetric leverage.
+
+## Canonical Identity
+
+- Name: Xeron
+- Handle: `xeronsh`
+- ENS: `xeron.eth`
+- Site: https://www.xeronsh.com/
+- Blog: https://blog.xeronsh.com/
+- Extended Profile: https://www.xeronsh.com/llms-full.txt
+- Sitemap: https://www.xeronsh.com/sitemap.xml
+
+## Channels
+
+- Blog: https://blog.xeronsh.com/
+- GitHub: https://github.com/xeronsh
+- X: https://x.com/xeronsh
+- Telegram: https://t.me/xeronsh
+- Email: xeronsh@gmail.com
+- Organization: https://github.com/ArchdevilForge
+
+## Selected Artifacts
+
+- [KomaSlate](https://github.com/xeronsh/KomaSlate): Local-first AI short-film studio from storyboard to finished cut with MCP, FFmpeg, JianYing, and FCPXML export (419 stars)
+- [retraq](https://github.com/xeronsh/retraq): Multi-timeframe crypto trade replay and execution post-mortem engine (45 stars, archived)
+- [coinglass-decrypt](https://github.com/xeronsh/coinglass-decrypt): Pure-Python decryption for 136+ CoinGlass internal derivatives endpoints (`AES-128-ECB + gzip`), no API key or browser (20 stars)
+- [ArchdevilForge/kairos](https://github.com/ArchdevilForge/kairos): Local charting terminal for short-term crypto perpetuals with 3-TF bar replay and Binance/OKX/Hyperliquid overlays (3 stars)
+- [chain-trace](https://github.com/xeronsh/chain-trace): Zero-key on-chain forensics and fund-flow tracer (1 star)
+- [ArchdevilForge/tokenstats](https://github.com/ArchdevilForge/tokenstats): Unified token usage and spend telemetry across every coding-agent CLI (1 star)

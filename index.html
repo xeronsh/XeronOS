@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23212737'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='16' font-weight='700' text-anchor='middle' fill='%23ff6b01'%3EX%3C/text%3E%3C/svg%3E">
+<title>Xeron</title>
+<meta name="description" content="Autonomous systems, market structure, and asymmetric leverage. Independent engineering, reverse-engineered market data, and live trading infrastructure by Xeron.">
+<meta name="author" content="Xeron">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://www.xeronsh.com/">
+<link rel="alternate" type="application/rss+xml" title="Xeron Blog" href="https://blog.xeronsh.com/rss.xml">
+<link rel="me" href="https://blog.xeronsh.com/">
+<link rel="me" href="https://github.com/xeronsh">
+<link rel="me" href="https://x.com/xeronsh">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Xeron">
+<meta property="og:title" content="Xeron">
+<meta property="og:description" content="Autonomous systems, market structure, and asymmetric leverage.">
+<meta property="og:url" content="https://www.xeronsh.com/">
+<meta property="og:image" content="https://www.xeronsh.com/assets/avatar.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@xeronsh">
+<meta name="twitter:creator" content="@xeronsh">
+<meta name="twitter:title" content="Xeron">
+<meta name="twitter:description" content="Autonomous systems, market structure, and asymmetric leverage.">
+<meta name="twitter:image" content="https://www.xeronsh.com/assets/avatar.png">
+<meta name="theme-color" content="#fdfdfd">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Xeron",
+  "alternateName": "xeronsh",
+  "url": "https://www.xeronsh.com/",
+  "description": "Independent systems architect working across autonomous AI systems, reverse-engineered market data, and asymmetric trading.",
+  "sameAs": [
+    "https://blog.xeronsh.com/",
+    "https://github.com/xeronsh",
+    "https://x.com/xeronsh",
+    "https://t.me/xeronsh",
+    "https://github.com/ArchdevilForge"
+  ]
+}
+</script>
+<script>
+(function () {
+  var key = "theme";
+  var stored = localStorage.getItem(key);
+  var theme = stored || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
+<style>
+  :root,
+  html[data-theme="light"] {
+    --background: #fdfdfd;
+    --foreground: #282728;
+    --accent: #006cac;
+    --muted: #e6e6e6;
+    --border: #ece9e9;
+    --subtle: #5c5a5c;
+  }
+  html[data-theme="dark"] {
+    --background: #212737;
+    --foreground: #eaedf3;
+    --accent: #ff6b01;
+    --muted: #343f60;
+    --border: #ab4b08;
+    --subtle: #a7b0c2;
+  }
+  * {
+    box-sizing: border-box;
+    border-color: var(--border);
+  }
+  html {
+    overflow-y: scroll;
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: "Google Sans Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 15px;
+    line-height: 1.7;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--background);
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px dashed var(--accent);
+    outline-offset: 2px;
+  }
+  .container {
+    width: 100%;
+    max-width: 48rem;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+  header .inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand {
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .brand:hover {
+    color: var(--accent);
+  }
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    font-size: 0.92rem;
+  }
+  nav a {
+    font-weight: 500;
+  }
+  nav a:hover {
+    color: var(--accent);
+    text-decoration: wavy underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+  #theme-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--foreground);
+    cursor: pointer;
+  }
+  #theme-btn:hover {
+    color: var(--accent);
+  }
+  #theme-btn svg {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+  html[data-theme="dark"] .icon-moon { display: none; }
+  html[data-theme="light"] .icon-sun,
+  :root:not([data-theme="dark"]) .icon-sun { display: none; }
+  main {
+    flex: 1;
+  }
+  section {
+    padding: 2.75rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  section:last-of-type {
+    border-bottom: 0;
+  }
+  h1 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(2.2rem, 5vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+  h2 {
+    margin: 0 0 1.25rem;
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+  .thesis {
+    margin: 0 0 1.25rem;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--accent);
+  }
+  p {
+    margin: 0 0 1rem;
+    max-width: 42rem;
+  }
+  p:last-child {
+    margin-bottom: 0;
+  }
+  .muted {
+    color: var(--subtle);
+  }
+  .inline-links {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+  .link-dashed {
+    text-decoration: underline dashed;
+    text-underline-offset: 4px;
+  }
+  .link-dashed:hover {
+    color: var(--accent);
+  }
+  .doctrine {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .doctrine li {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: 0.75rem;
+    align-items: baseline;
+  }
+  .idx {
+    font-size: 0.85rem;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .doctrine strong {
+    font-weight: 600;
+  }
+  .artifacts {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .artifacts li {
+    padding: 1rem 0;
+    border-top: 1px dashed var(--border);
+  }
+  .artifacts li:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .artifact-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.3rem;
+  }
+  .artifact-name {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: underline dashed;
+    text-underline-offset: 4px;
+    text-decoration-color: transparent;
+  }
+  .artifact-name:hover {
+    text-decoration-color: var(--accent);
+  }
+  .meta {
+    font-size: 0.82rem;
+    color: var(--subtle);
+    white-space: nowrap;
+  }
+  .artifact-desc {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--foreground);
+  }
+  .channels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    margin-top: 1rem;
+    font-size: 0.95rem;
+  }
+  footer .inner {
+    padding: 1.25rem 0 2rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.85rem;
+    color: var(--subtle);
+  }
+  footer a:hover {
+    color: var(--accent);
+  }
+  @media (max-width: 520px) {
+    nav { gap: 0.9rem; font-size: 0.85rem; }
+    .doctrine li { grid-template-columns: 1fr; gap: 0.15rem; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <div class="inner">
+      <a class="brand" href="/">Xeron</a>
+      <nav aria-label="Primary">
+        <a href="#work">Artifacts</a>
+        <a href="https://blog.xeronsh.com/">Blog</a>
+        <a href="#contact">Contact</a>
+        <button id="theme-btn" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section id="hero">
+    <h1>Xeron</h1>
+    <p class="thesis">Autonomous systems. Market structure. Asymmetric leverage.</p>
+    <p>I operate where most specialists stop. AI agent architectures, reverse-engineered derivatives data, and perpetual-futures tooling: architected, shipped, and run end to end without committees. Code is free now. Judgment, taste, and conviction under real risk are not.</p>
+    <div class="inline-links">
+      <a class="link-dashed" href="https://blog.xeronsh.com/">Read the blog &rarr;</a>
+      <a class="link-dashed" href="https://github.com/xeronsh">GitHub &rarr;</a>
+    </div>
+  </section>
+
+  <section id="doctrine">
+    <h2>Doctrine</h2>
+    <ul class="doctrine">
+      <li>
+        <span class="idx">01</span>
+        <span><strong>Asymmetric bets.</strong> Cap the downside. Leave the upside open. Stay at the table long enough for compounding to look unfair.</span>
+      </li>
+      <li>
+        <span class="idx">02</span>
+        <span><strong>First principles.</strong> Strip every problem to physics and incentives. Borrowing playbooks only guarantees inheriting their blind spots.</span>
+      </li>
+      <li>
+        <span class="idx">03</span>
+        <span><strong>Signal only.</strong> No pitch decks, no consensus theater, no filler. Everything listed below is public, inspectable, and built to outlast hype.</span>
+      </li>
+    </ul>
+  </section>
+
+  <section id="work">
+    <h2>Artifacts</h2>
+    <ul class="artifacts">
+      <li>
+        <div class="artifact-head">
+          <a class="artifact-name" href="https://github.com/xeronsh/KomaSlate">KomaSlate</a>
+          <span class="meta">419 stars</span>
+        </div>
+        <p class="artifact-desc">Local-first AI short-film studio: storyboard to finished cut with MCP, FFmpeg, JianYing, and FCPXML export.</p>
+      </li>
+      <li>
+        <div class="artifact-head">
+          <a class="artifact-name" href="https://github.com/xeronsh/retraq">retraq</a>
+          <span class="meta">45 stars &middot; archived</span>
+        </div>
+        <p class="artifact-desc">Multi-timeframe crypto trade replay and execution post-mortem engine with entry annotations and win-rate analytics.</p>
+      </li>
+      <li>
+        <div class="artifact-head">
+          <a class="artifact-name" href="https://github.com/xeronsh/coinglass-decrypt">coinglass-decrypt</a>
+          <span class="meta">20 stars</span>
+        </div>
+        <p class="artifact-desc">Pure-Python decryption for 136+ CoinGlass internal derivatives endpoints (AES-128-ECB + gzip). No API key, no browser.</p>
+      </li>
+      <li>
+        <div class="artifact-head">
+          <a class="artifact-name" href="https://github.com/ArchdevilForge/kairos">ArchdevilForge/kairos</a>
+          <span class="meta">3 stars</span>
+        </div>
+        <p class="artifact-desc">Local charting terminal for short-term crypto perpetuals with 3-TF bar replay, live trader overlays, and read-only reconciliation across Binance, OKX, and Hyperliquid.</p>
+      </li>
+      <li>
+        <div class="artifact-head">
+          <a class="artifact-name" href="https://github.com/xeronsh/chain-trace">chain-trace</a>
+          <span class="meta">1 star</span>
+        </div>
+        <p class="artifact-desc">Zero-key on-chain forensics and fund-flow tracer.</p>
+      </li>
+      <li>
+        <div class="artifact-head">
+          <a class="artifact-name" href="https://github.com/ArchdevilForge/tokenstats">ArchdevilForge/tokenstats</a>
+          <span class="meta">1 star</span>
+        </div>
+        <p class="artifact-desc">Unified token usage and spend telemetry across every coding-agent CLI on your machine.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="writing">
+    <h2>Writing</h2>
+    <p>Field notes on autonomous systems, market structure, reverse engineering, and asymmetric leverage.</p>
+    <p><a class="link-dashed" href="https://blog.xeronsh.com/">blog.xeronsh.com &rarr;</a></p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p class="muted">Selective. High-signal inquiries only.</p>
+    <div class="channels">
+      <a class="link-dashed" href="https://blog.xeronsh.com/">Blog</a>
+      <a class="link-dashed" href="https://github.com/xeronsh">GitHub</a>
+      <a class="link-dashed" href="https://x.com/xeronsh">X</a>
+      <a class="link-dashed" href="https://t.me/xeronsh">Telegram</a>
+      <a class="link-dashed" href="mailto:xeronsh@gmail.com">xeronsh@gmail.com</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="inner">
+      <span>&copy; 2026 Xeron</span>
+      <a href="https://blog.xeronsh.com/">blog.xeronsh.com</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var key = "theme";
+  var root = document.documentElement;
+  var meta = document.querySelector('meta[name="theme-color"]');
+  function syncMeta(t) {
+    if (meta) meta.setAttribute("content", t === "dark" ? "#212737" : "#fdfdfd");
+  }
+  syncMeta(root.getAttribute("data-theme") || "light");
+  var btn = document.getElementById("theme-btn");
+  if (btn) {
+    btn.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem(key, next);
+      syncMeta(next);
+    });
+  }
+})();
+</script>
+</body>
+</html>
