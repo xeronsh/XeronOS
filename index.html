@@ -50,7 +50,7 @@
 (function () {
   var key = "theme";
   var stored = localStorage.getItem(key);
-  var theme = stored || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  var theme = stored || "light";
   document.documentElement.setAttribute("data-theme", theme);
 })();
 </script>
